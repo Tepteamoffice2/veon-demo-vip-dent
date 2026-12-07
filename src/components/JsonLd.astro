@@ -1,0 +1,27 @@
+---
+// Dentist ×2 (one per clinic) and WebSite. Data only from veon/client.json (S-F002, phones[0..1], C-025, socials).
+import { brand, clinics, hours } from "../data/clinic";
+
+const opening = [
+  { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: hours.weekdays.opens, closes: hours.weekdays.closes },
+  { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: hours.saturday.opens, closes: hours.saturday.closes },
+];
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "#website", name: brand.name, inLanguage: "uk" },
+    ...clinics.map((c) => ({
+      "@type": "Dentist",
+      "@id": `#clinic-${c.id}`,
+      name: `${brand.name}, ${c.street}`,
+      telephone: c.tel,
+      email: brand.email,
+      address: { "@type": "PostalAddress", streetAddress: c.street, addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+      openingHoursSpecification: opening,
+      sameAs: [brand.instagram, brand.facebook],
+      parentOrganization: { "@type": "Organization", name: brand.legal },
+    })),
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

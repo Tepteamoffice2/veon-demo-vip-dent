@@ -1,0 +1,54 @@
+---
+// Light footer on enamel, four columns; the legal name appears only here.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { brand, clinics, hours } from "../data/clinic";
+const note = "Розділ у розробці";
+---
+<footer class="site-footer" data-rec="W-R004">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <Logo />
+      <p class="site-footer__legal">{brand.legal}</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Розділи сторінки">
+      <ul role="list">
+        <li><a class="link" href="#services">Послуги</a></li>
+        <li><a class="link" href="#works">Наші роботи</a></li>
+        <li><a class="link" href="#insurance">Страхування</a></li>
+        <li><a class="link" href="#clinics">Клініки</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__col">
+      <ul role="list">
+        <li><FutureLink note={note}>Ціни</FutureLink></li>
+        <li><FutureLink note={note}>Лікарі</FutureLink></li>
+        <li><FutureLink note={note}>Вакансії</FutureLink></li>
+        <li><FutureLink note={note}>Політика конфіденційності</FutureLink></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <ul role="list">
+        {clinics.map((c) => <li><a class="link tabular" href={`tel:${c.tel}`}>{c.phone}</a> <span class="site-footer__muted">{c.short}</span></li>)}
+        <li class="site-footer__muted">{hours.text}</li>
+        <li>Резюме: <a class="link" href={`mailto:${brand.email}`}>{brand.email}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-surface); padding-block: var(--space-5); font-size: var(--text-sm); }
+  .site-footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) var(--gutter); }
+  .site-footer__col ul { list-style: none; display: grid; gap: var(--space-1); }
+  .site-footer__col li { min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-0) var(--space-1); }
+  .site-footer__legal, .site-footer__muted { color: var(--color-text-muted); }
+  .site-footer__legal { margin-top: var(--space-1); }
+  .site-footer .link:hover { color: var(--color-primary); }
+  @media (max-width: 1023px) { .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    .site-footer { padding-bottom: calc(var(--space-5) + 72px); }
+    .site-footer__grid { grid-template-columns: minmax(0, 1fr); }
+    .site-footer__col li { min-height: 44px; }
+  }
+</style>

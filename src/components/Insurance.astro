@@ -1,0 +1,81 @@
+---
+// «Медичне страхування»: all 25 insurers (C-024), a real client-side filter, the order of a visit and the coverage note.
+import { insurers } from "../data/clinic";
+---
+<section id="insurance" class="section insurance" aria-labelledby="insurance-title" data-rec="W-R008">
+  <div class="container">
+    <div class="insurance__head">
+      <h2 class="section__title" id="insurance-title">Медичне страхування: поліси {insurers.length} страхових компаній</h2>
+      <div class="insurance__filter" data-ins-filter hidden>
+        <label class="insurance__label" for="ins-q">Знайдіть свою страхову</label>
+        <input class="insurance__input" id="ins-q" type="search" autocomplete="off" placeholder="Наприклад, ІНГО" aria-describedby="ins-status" />
+        <p class="insurance__status" id="ins-status" aria-live="polite"></p>
+      </div>
+    </div>
+    <ul class="insurance__list" role="list" data-ins-list>
+      {insurers.map((n) => <li class="insurance__item" data-name={n.toLowerCase()}>{n}</li>)}
+    </ul>
+    <p class="insurance__empty" data-ins-empty hidden>Не знайшли свою страхову? Зателефонуйте, уточнимо.</p>
+    <div class="insurance__how">
+      <h3 class="insurance__how-title">Як звернутися за полісом</h3>
+      <ol class="insurance__steps">
+        <li>Зателефонуйте на гарячу лінію своєї страхової: контакти є в полісі.</li>
+        <li>Після погодження візиту страховою запишіться в клініку.</li>
+        <li>Документи для страхової компанії оформить клініка.</li>
+      </ol>
+      <p class="insurance__note">Естетичні, ортопедичні та імплантаційні послуги зазвичай не входять до страхового покриття й оплачуються окремо, відповідно до умов договору страхування.</p>
+      <a class="btn" href="#clinics">Подзвонити в клініку</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .insurance__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3) var(--gutter); align-items: end; margin-bottom: var(--space-4); }
+  .insurance__head .section__title { grid-column: 1 / span 7; }
+  .insurance__filter { grid-column: 9 / span 4; display: grid; gap: var(--space-1); }
+  .insurance__filter[hidden] { display: none; }
+  .insurance__label { font-weight: 500; }
+  .insurance__input {
+    min-height: var(--tap); padding: var(--space-1) var(--space-2);
+    border: var(--hairline) solid var(--color-text-muted); border-radius: var(--radius);
+    background: var(--color-bg); color: var(--color-text); font: inherit;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .insurance__input::placeholder { color: var(--color-text-muted); }
+  .insurance__input:hover { border-color: var(--color-primary); }
+  .insurance__input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .insurance__input:disabled { background: var(--color-surface); color: var(--color-text-muted); cursor: not-allowed; }
+  .insurance__status { min-height: 1.5em; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+  .insurance__list {
+    list-style: none; columns: 4; column-gap: var(--gutter);
+    border-top: var(--seam) solid var(--color-primary); padding-top: var(--space-3);
+  }
+  .insurance__item { break-inside: avoid; padding-block: var(--space-1); border-bottom: var(--hairline) solid var(--color-border); font-size: var(--text-base); }
+  .insurance__item[hidden] { display: none; }
+  .insurance__empty { margin-top: var(--space-3); font-size: var(--text-lg); }
+  .insurance__empty[hidden] { display: none; }
+
+  .insurance__how { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3) var(--gutter); margin-top: var(--space-5); align-items: start; }
+  .insurance__how-title { grid-column: 1 / span 4; font-size: var(--text-lg); }
+  .insurance__steps { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); padding-left: var(--space-3); }
+  .insurance__steps li { padding-left: var(--space-0); }
+  .insurance__steps li::marker { color: var(--color-primary); font-weight: 600; }
+  .insurance__note {
+    grid-column: 5 / span 8; padding: var(--space-2) var(--space-3);
+    border-left: var(--seam) solid var(--color-primary); background: var(--color-surface); color: var(--color-text);
+  }
+  .insurance__how .btn { grid-column: 5 / span 8; justify-self: start; }
+
+  @media (max-width: 1023px) {
+    .insurance__list { columns: 3; }
+  }
+  @media (max-width: 767px) {
+    .insurance__head, .insurance__how { grid-template-columns: minmax(0, 1fr); }
+    .insurance__head > *, .insurance__how > * { grid-column: 1 !important; }
+    .insurance__list { columns: 2; }
+    .insurance__item { font-size: var(--text-base); }
+    .insurance__steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+    .insurance__how { margin-top: var(--space-4); }
+  }
+</style>

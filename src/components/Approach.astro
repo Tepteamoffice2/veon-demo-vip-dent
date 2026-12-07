@@ -1,0 +1,79 @@
+---
+// «Як ми працюємо»: two answers to the main doubts first, then four short points, then the outage band (S-F007, S-F009).
+const points = [
+  { title: "Комп’ютерна анестезія", text: "Мінімізує болісні відчуття під час лікування." },
+  { title: "П’ятиступенева стерилізація", text: "Інструменти стерилізуємо, кабінети дезінфікуємо за міжнародними та українськими стандартами." },
+  { title: "Обладнання з Німеччини та США", text: "Ліцензоване обладнання німецьких і американських виробників." },
+  { title: "ШІ-діагностика зі сканером", text: "3D-сканування та аналіз знімків допомагають помітити проблему раніше й точніше спланувати лікування." },
+];
+---
+<section id="approach" class="section approach" aria-labelledby="approach-title" data-rec="W-R008">
+  <div class="container">
+    <h2 class="section__title" id="approach-title">Як ми працюємо</h2>
+    <div class="approach__claims">
+      <div class="claim">
+        <h3 class="claim__title">План лікування й вартість узгоджуємо до початку</h3>
+        <p class="claim__text">Спершу складаємо повний план, щоб кінцева вартість не стала для вас сюрпризом.</p>
+      </div>
+      <div class="claim">
+        <h3 class="claim__title">Гарантія до 10 років</h3>
+        <p class="claim__text">Понад 18 років досвіду клініки, якісні матеріали й гарантія на роботу.</p>
+      </div>
+    </div>
+    <ul class="approach__points" role="list">
+      {points.map((p) => (
+        <li class="point">
+          <h3 class="point__title">{p.title}</h3>
+          <p class="point__text">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="outage on-blue" data-rec="W-R008">
+    <div class="container outage__inner">
+      <p class="outage__title">Працюємо, коли вимикають світло</p>
+      <p class="outage__text">Автономне живлення: прийом не переривається під час відключень електроенергії.</p>
+      <p class="outage__rating">top20.ua: 4,9 з 5 за 785 відгуками, 1 місце в Топ-20 стоматологій Івано-Франківська.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach { background: var(--color-surface); padding-bottom: 0; }
+  .approach__claims {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5);
+    margin-top: var(--space-4); padding-bottom: var(--space-5); border-bottom: var(--hairline) solid var(--color-border);
+  }
+  .claim { display: grid; gap: var(--space-2); align-content: start; }
+  .claim__title { font-size: var(--text-xl); font-weight: 300; line-height: var(--leading-tight); max-width: 16ch; }
+  .claim__text { color: var(--color-text-muted); max-width: 40ch; }
+  .approach__points {
+    list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) var(--gutter);
+    padding-block: var(--space-5) var(--section-y);
+  }
+  .point { display: grid; gap: var(--space-1); align-content: start; }
+  .point__title { font-family: var(--font-body); font-weight: 600; font-size: var(--text-base); line-height: 1.3; }
+  .point__text { color: var(--color-text-muted); font-size: var(--text-base); }
+
+  .outage { background: var(--color-primary-deep); color: var(--color-on-primary); }
+  .outage__inner {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2) var(--gutter); align-items: end;
+    padding-block: var(--space-5);
+  }
+  .outage__title { grid-column: 1 / span 7; font-family: var(--font-display); font-weight: 300; font-size: var(--text-xl); line-height: var(--leading-tight); }
+  .outage__text { grid-column: 8 / span 5; color: var(--color-on-blue-muted); }
+  .outage__rating {
+    grid-column: 1 / -1; margin-top: var(--space-3); padding-top: var(--space-3);
+    border-top: var(--hairline) solid var(--color-primary); color: var(--color-on-blue-muted); font-size: var(--text-base);
+  }
+
+  @media (max-width: 1023px) {
+    .approach__points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .approach__claims { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-4); padding-bottom: var(--space-4); }
+    .approach__points { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+    .outage__inner { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-4); }
+    .outage__title, .outage__text, .outage__rating { grid-column: 1; }
+  }
+</style>

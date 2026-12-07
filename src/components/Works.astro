@@ -1,0 +1,59 @@
+---
+// «Наші роботи»: three before/after cases from the current homepage, captions as the clinic wrote them.
+// Asymmetry: the first case on 8 columns, two more stacked on 4.
+import BeforeAfter from "./BeforeAfter.astro";
+import cBefore from "../assets/works/c-before.jpg";
+import cAfter from "../assets/works/c-after.jpg";
+import bBefore from "../assets/works/b-before.jpg";
+import bAfter from "../assets/works/b-after.jpg";
+import aBefore from "../assets/works/a-before.jpg";
+import aAfter from "../assets/works/a-after.jpg";
+
+const cases = [
+  { who: "Пацієнт М.", what: "Професійне відбілювання зубів і цирконієві коронки з нанесенням кераміки.", before: cBefore, after: cAfter },
+  { who: "Пацієнт В.", what: "Професійна гігієна порожнини рота й естетичне відновлення зубів.", before: bBefore, after: bAfter },
+  { who: "Пацієнт А.", what: "Відновлення зубів цирконієвими коронками.", before: aBefore, after: aAfter },
+];
+const [main, ...side] = cases;
+---
+<section id="works" class="section works" aria-labelledby="works-title">
+  <div class="container">
+    <div class="works__head">
+      <h2 class="section__title" id="works-title">Наші роботи: до і після</h2>
+      <p class="works__hint">Потягніть лінію або скористайтеся стрілками на клавіатурі.</p>
+    </div>
+    <div class="works__grid">
+      <figure class="case case--main">
+        <BeforeAfter before={main.before} after={main.after} label={`${main.who} ${main.what}`} sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 100vw" />
+        <figcaption class="case__cap"><span class="case__who">{main.who}</span> {main.what}</figcaption>
+      </figure>
+      <div class="works__side">
+        {side.map((c) => (
+          <figure class="case">
+            <BeforeAfter before={c.before} after={c.after} label={`${c.who} ${c.what}`} sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" />
+            <figcaption class="case__cap"><span class="case__who">{c.who}</span> {c.what}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .works__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); }
+  .works__hint { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .works__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  .case--main { grid-column: 1 / span 8; }
+  .works__side { grid-column: 9 / span 4; display: grid; gap: var(--space-4); }
+  .case { margin: 0; display: grid; gap: var(--space-2); }
+  .case__cap { color: var(--color-text-muted); max-width: 52ch; }
+  .case__who { color: var(--color-text); font-weight: 600; }
+  .case--main .case__cap { font-size: var(--text-lg); line-height: 1.4; }
+
+  @media (max-width: 767px) {
+    .works__head { margin-bottom: var(--space-4); }
+    .works__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .case--main, .works__side { grid-column: 1; }
+    .case--main .case__cap { font-size: var(--text-base); }
+  }
+</style>

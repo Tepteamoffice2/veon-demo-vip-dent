@@ -1,0 +1,97 @@
+---
+// «З чим ви прийшли»: the visitor's situation on the left, the clinic's services on the right, the seam between them.
+// 1440: all groups open, hover or focus on a group dims the others. 390: accordion, the first group open.
+import FutureLink from "./FutureLink.astro";
+import { serviceGroups } from "../data/clinic";
+---
+<section id="services" class="section services" aria-labelledby="services-title" data-rec="W-R008,W-R009">
+  <div class="container">
+    <div class="services__head">
+      <h2 class="section__title" id="services-title">З чим ви прийшли</h2>
+      <p class="services__lead">Лікуємо дорослих і дітей: від профілактики до імплантації. Оберіть ситуацію, а точний план складе лікар на консультації.</p>
+    </div>
+    <div class="services__index" data-services>
+      {serviceGroups.map((g, i) => (
+        <div class:list={["group", { "group--kids": g.title === "Дітям" }]} data-group>
+          <h3 class="group__title">
+            <button class="group__toggle" type="button" aria-expanded="true" aria-controls={`group-${i}`} data-group-toggle>
+              <span>{g.title}</span>
+              <svg class="group__chev" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" /></svg>
+            </button>
+          </h3>
+          <ul class="group__items" id={`group-${i}`} role="list">
+            {g.items.map((s) => <li><FutureLink note="Сторінка послуги в розробці" class="group__service">{s}</FutureLink></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="services__cta">
+      <a class="btn" href="#clinics" data-picker-open aria-haspopup="dialog">Записатися</a>
+      <p class="services__note">Ціни й тривалість лікування назве лікар після огляду.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; margin-bottom: var(--space-5); }
+  .services__head .section__title { grid-column: 1 / span 6; }
+  .services__lead { grid-column: 8 / span 5; color: var(--color-text-muted); max-width: 42ch; }
+
+  .services__index { position: relative; border-top: var(--hairline) solid var(--color-border); }
+  /* the seam: a vertical line between situation and services */
+  .services__index::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: calc((100% - 11 * var(--gutter)) / 12 * 5 + 5 * var(--gutter) - var(--seam) / 2);
+    width: var(--seam); background: var(--color-primary); pointer-events: none;
+  }
+  .group {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+    border-bottom: var(--hairline) solid var(--color-border);
+    transition: opacity var(--dur) var(--ease-out);
+  }
+  .group__title { grid-column: 1 / span 5; font-size: var(--text-xl); font-weight: 300; line-height: var(--leading-tight); padding-block: var(--space-3); padding-right: var(--space-3); }
+  .group__toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%;
+    padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: default;
+  }
+  .group__chev { display: none; }
+  .group__items {
+    grid-column: 7 / span 6; list-style: none;
+    display: flex; flex-direction: column; justify-content: center; gap: var(--space-1);
+    padding-block: var(--space-3); font-size: var(--text-lg); line-height: 1.3;
+  }
+  :global(.group__service) { width: fit-content; }
+  .group--kids .group__title { color: var(--color-primary); }
+
+  /* hover or focus on a situation dims the others (opacity only) */
+  @media (hover: hover) and (min-width: 768px) {
+    .services__index:has(.group:hover) .group:not(:hover),
+    .services__index:has(.group:focus-within) .group:not(:focus-within) { opacity: .4; }
+  }
+
+  .services__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-4); }
+  .services__note { color: var(--color-text-muted); }
+
+  @media (max-width: 767px) {
+    .services__head { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--space-4); gap: var(--space-2); }
+    .services__head .section__title, .services__lead { grid-column: 1; }
+    .services__index::before { display: none; }
+    .group { grid-template-columns: minmax(0, 1fr); }
+    .group__title, .group__items { grid-column: 1; }
+    .group__title { font-size: var(--text-lg); font-weight: 400; padding: 0; }
+    .group__toggle { min-height: 64px; cursor: pointer; }
+    .group__toggle:hover { color: var(--color-primary); }
+    .group__toggle:active { opacity: .8; }
+    .group__chev { display: block; flex: none; color: var(--color-primary); transition: transform var(--dur-fast) var(--ease-out); }
+    .group__toggle[aria-expanded="true"] .group__chev { transform: rotate(180deg); }
+    .group__items {
+      padding: 0 0 var(--space-3) var(--space-2); border-left: var(--seam) solid var(--color-primary);
+      font-size: var(--text-base); gap: var(--space-2);
+    }
+    .group__items[hidden] { display: none; }
+    .group__items { animation: group-open var(--dur-fast) var(--ease-out); }
+    @keyframes group-open { from { opacity: 0; } to { opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group__items { animation: none; }
+  }
+</style>

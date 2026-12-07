@@ -1,0 +1,102 @@
+---
+// Homepage, concept «Шов» (design/concept.md). Only this page exists in the demo.
+import { Picture, getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Diptych from "../components/Diptych.astro";
+import Services from "../components/Services.astro";
+import Approach from "../components/Approach.astro";
+import Works from "../components/Works.astro";
+import Insurance from "../components/Insurance.astro";
+import Clinics from "../components/Clinics.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import ClinicPicker from "../components/ClinicPicker.astro";
+import JsonLd from "../components/JsonLd.astro";
+import cabinet from "../assets/cabinet.jpg";
+import { hours, ratingSource } from "../data/clinic";
+
+const title = "Стоматологія Івано-Франківськ: дві клініки V.I.P.";
+const description = "Безболісне лікування, імплантація, вініри, елайнери й дитяча стоматологія. Клініки на Львівській, 13 та Мельника, 10. Гарантія до 10 років.";
+const og = await getImage({ src: cabinet, width: 1200, format: "jpg" });
+---
+<Base lang="uk" title={title} description={description} ogImage={og.src}>
+  <JsonLd slot="head" />
+  <Header slot="header" />
+
+  <section id="hero" class="hero" aria-labelledby="hero-title" data-rec="W-R001,W-R009,W-R014,W-R016,W-R017,W-R018,W-R021,SEO-R01,SEO-R04">
+    <div class="container">
+      <div class="hero__head">
+        <h1 class="hero__title" id="hero-title">Стоматологія в <span class="nowrap">Івано-Франківську,</span> де лікують без болю</h1>
+        <p class="hero__lead">Понад 18 років досвіду й гарантія до 10 років. Дві клініки: оберіть ближчу й зателефонуйте.</p>
+      </div>
+      <Diptych variant="hero" label="Зателефонувати в клініку" />
+      <div class="hero__under">
+        <p class="hero__hours">{hours.text}</p>
+        <p class="hero__source">Рейтинги: {ratingSource}.</p>
+      </div>
+    </div>
+  </section>
+  <div class="container hero__photo" data-rec="W-R011,W-R012,W-R013,W-R022,SEO-R10">
+      <Picture
+        src={cabinet}
+        formats={["avif", "webp"]}
+        widths={[480, 780, 1024, 1280]}
+        sizes="(min-width: 1440px) 1280px, (min-width: 768px) 90vw, 100vw"
+        alt="Кабінет V.I.P. Стоматології: стоматологічне крісло, монітор і обладнання"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="hero__img"
+      />
+  </div>
+
+  <Services />
+  <Approach />
+  <Works />
+  <Insurance />
+  <Clinics />
+
+  <Footer slot="footer" />
+  <BottomBar slot="footer" />
+  <ClinicPicker slot="footer" />
+</Base>
+
+<script src="../scripts/site.ts"></script>
+
+<style>
+  .hero { padding-block: var(--space-5); }
+  .hero__photo { display: block; }
+  .hero__head {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3) var(--gutter);
+    align-items: end; margin-bottom: var(--space-5);
+  }
+  .hero__title {
+    grid-column: 1 / span 8;
+    font-size: var(--text-display); font-weight: 300; line-height: var(--leading-tight); letter-spacing: -0.02em;
+    max-width: 17ch;
+  }
+  @media (min-width: 400px) { .nowrap { white-space: nowrap; } }
+  .hero__lead { grid-column: 9 / span 4; font-size: var(--text-lg); line-height: 1.4; color: var(--color-text-muted); max-width: 26ch; }
+  .hero__under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); }
+  .hero__hours { display: none; }
+  .hero__source { color: var(--color-text-muted); font-size: var(--text-base); }
+  .hero__photo { margin-top: 0; }
+  .hero__photo :global(picture), .hero__photo :global(img) { display: block; width: 100%; }
+  .hero__photo :global(.hero__img) { aspect-ratio: 21 / 9; height: auto; object-fit: cover; object-position: 50% 55%; border-radius: var(--radius); }
+
+  @media (max-width: 1023px) {
+    .hero__title { grid-column: 1 / -1; }
+    .hero__lead { grid-column: 1 / span 8; }
+  }
+  @media (max-width: 767px) {
+    .hero { padding-block: var(--space-4) var(--space-4); }
+    .hero__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin-bottom: var(--space-3); }
+    .hero__title, .hero__lead { grid-column: 1; }
+    .hero__lead { font-size: var(--text-base); max-width: none; }
+    .hero__under { flex-direction: column; }
+    .hero__hours { display: block; font-weight: 500; }
+    .hero__photo { width: 100%; }
+    .hero__photo :global(.hero__img) { aspect-ratio: 4 / 3; border-radius: 0; }
+  }
+</style>

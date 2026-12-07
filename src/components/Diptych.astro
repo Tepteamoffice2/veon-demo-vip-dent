@@ -1,0 +1,35 @@
+---
+// Two equal clinic panels and the seam between them: the signature of the page.
+import ClinicPanel from "./ClinicPanel.astro";
+import { clinics } from "../data/clinic";
+interface Props { variant?: "hero" | "final"; label: string; }
+const { variant = "hero", label } = Astro.props;
+const [a, b] = clinics;
+---
+<div class:list={["diptych", `diptych--${variant}`]} role="group" aria-label={label}>
+  <ClinicPanel clinic={a} variant={variant} />
+  <span class="diptych__seam" aria-hidden="true" data-seam></span>
+  <ClinicPanel clinic={b} variant={variant} />
+</div>
+
+<style>
+  .diptych { display: grid; grid-template-columns: minmax(0, 1fr) var(--seam) minmax(0, 1fr); }
+  .diptych__seam { background: var(--color-accent); transform-origin: 50% 50%; }
+  .diptych--hero { background: var(--color-primary); }
+  .diptych--final { column-gap: var(--space-5); }
+
+  /* The seam draws itself once: scaleY from the centre (390: scaleX). Panels and text are already in place. */
+  :global(.js) .diptych--hero .diptych__seam { animation: seam-y var(--dur-seam) var(--ease-out) 200ms both; }
+  @keyframes seam-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes seam-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (max-width: 767px) {
+    .diptych { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--seam) auto; }
+    :global(.js) .diptych--hero .diptych__seam { animation-name: seam-x; }
+    .diptych--final { row-gap: var(--space-4); }
+    .diptych--final .diptych__seam { margin-inline: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .diptych--hero .diptych__seam { animation: none; transform: none; }
+  }
+</style>

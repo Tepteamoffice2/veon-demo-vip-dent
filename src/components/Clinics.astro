@@ -1,0 +1,37 @@
+---
+// Final block: the diptych returns on deep blue. Addresses, phones, hours, ratings, routes; then e-mail and social profiles.
+import Diptych from "./Diptych.astro";
+import { brand, ratingSource } from "../data/clinic";
+---
+<section id="clinics" class="section clinics on-blue" aria-labelledby="clinics-title" data-rec="W-R001,W-R002,W-R020,SEO-R06,G-R001,M-R001,SMM-R009">
+  <div class="container">
+    <h2 class="section__title clinics__title" id="clinics-title">Дві клініки V.I.P. в Івано-Франківську</h2>
+    <Diptych variant="final" label="Клініки та телефони для запису" />
+    <p class="clinics__source">Рейтинги: {ratingSource}.</p>
+    <div class="clinics__more">
+      <p>Питання не термінові: <a class="link" href={`mailto:${brand.email}`}>{brand.email}</a></p>
+      <ul class="clinics__social" role="list">
+        <li><a class="link" href={brand.instagram} target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (нова вкладка)</span></a></li>
+        <li><a class="link" href={brand.facebook} target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (нова вкладка)</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .clinics { background: var(--color-primary-deep); color: var(--color-on-primary); }
+  .clinics__title { margin-bottom: var(--space-5); max-width: 18ch; }
+  .clinics__source { margin-top: var(--space-4); color: var(--color-on-blue-muted); font-size: var(--text-base); }
+  .clinics__more {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--hairline) solid var(--color-primary);
+    color: var(--color-on-blue-muted);
+  }
+  .clinics__more .link { color: var(--color-on-primary); min-height: var(--tap); display: inline-flex; align-items: center; }
+  .clinics__more .link:hover { color: var(--color-accent); }
+  .clinics__social { list-style: none; display: flex; gap: var(--space-3); }
+  @media (max-width: 767px) {
+    .clinics__title { margin-bottom: var(--space-4); }
+    .clinics__more { flex-direction: column; align-items: flex-start; }
+  }
+</style>

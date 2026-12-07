@@ -1,0 +1,70 @@
+---
+// One clinic of the diptych: the whole panel calls the clinic, «Маршрут» sits above the stretched link.
+import type { Clinic } from "../data/clinic";
+import { hours } from "../data/clinic";
+interface Props { clinic: Clinic; variant?: "hero" | "final"; }
+const { clinic, variant = "hero" } = Astro.props;
+const Street = variant === "final" ? "h3" : "p";
+---
+<article class:list={["panel", `panel--${variant}`, "on-blue"]}>
+  <Street class="panel__street">{variant === "final" ? clinic.street : clinic.short}</Street>
+  <a class="panel__call" href={`tel:${clinic.tel}`}>
+    <span class="visually-hidden">Зателефонувати в клініку {clinic.street}: </span>
+    <span class="panel__phone tabular">{clinic.phone}</span>
+    <svg class="panel__arrow nudge" aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M6 14h15M15 7l7 7-7 7" stroke="currentColor" stroke-width="2" />
+    </svg>
+  </a>
+  <p class="panel__rating">Google Maps: <span class="tabular">{clinic.rating}</span>, {clinic.reviews}</p>
+  <p class="panel__hours">{hours.text}</p>
+  <a class:list={["panel__route", variant === "final" ? "btn btn--outline-on-blue" : "link"]} href={clinic.route} target="_blank" rel="noopener" data-rec="W-R015">
+    Маршрут<span class="visually-hidden"> до {clinic.street} у Google Maps (нова вкладка)</span>
+  </a>
+</article>
+
+<style>
+  .panel {
+    position: relative; isolation: isolate;
+    display: grid; align-content: start; gap: var(--space-1);
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    background: var(--color-primary); color: var(--color-on-primary);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .panel:hover { background: var(--color-primary-deep); }
+  .panel:has(.panel__call:active) { transform: scale(.98); }
+  .panel__street { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: var(--leading-head); }
+  .panel__call {
+    display: inline-flex; align-items: center; gap: var(--space-2); width: fit-content;
+    font-family: var(--font-display); font-weight: 300; font-size: var(--text-phone); line-height: 1.1; letter-spacing: -0.01em;
+    color: var(--color-on-primary); text-decoration: none; margin-block: var(--space-1) var(--space-2);
+  }
+  .panel__call::after { content: ""; position: absolute; inset: 0; }
+  .panel__call:focus-visible { outline: none; }
+  .panel:has(.panel__call:focus-visible) { outline: 2px solid var(--color-focus-on-blue); outline-offset: -6px; }
+  .panel__arrow { flex: none; color: var(--color-accent); width: 1em; max-width: 28px; height: auto; }
+  .panel__rating, .panel__hours { color: var(--color-on-blue-muted); font-size: var(--text-base); line-height: 1.45; }
+  .panel__rating { color: var(--color-on-primary); }
+  .panel__route { position: relative; z-index: 1; justify-self: start; margin-top: var(--space-2); color: var(--color-on-primary); min-height: var(--tap); display: inline-flex; align-items: center; }
+  .panel__route.link:hover { color: var(--color-accent); }
+
+  .panel--final { background: transparent; padding-inline: 0; }
+  .panel--final:hover { background: transparent; }
+  .panel--final .panel__street { font-size: var(--text-lg); }
+  .panel--final:has(.panel__call:focus-visible) { outline-offset: 6px; }
+
+  @media (max-width: 767px) {
+    .panel { padding: var(--space-3) var(--space-3) var(--space-3); gap: var(--space-0); }
+    .panel__street { font-size: var(--text-lg); }
+    .panel__call { margin-block: 0 var(--space-0); }
+    .panel--hero .panel__hours, .panel--hero .panel__route { display: none; }
+    .panel--final { padding-inline: 0; }
+  }
+  .panel__phone { white-space: nowrap; }
+  @media (max-width: 359px) {
+    .panel--hero { padding-inline: var(--space-2); }
+    .panel__call { font-size: 1.625rem; gap: var(--space-1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel:has(.panel__call:active) { transform: none; }
+  }
+</style>
